@@ -344,10 +344,10 @@ bool Node::Publisher::Publish(const ProtoMsg &_msg)
 
     if (subscribers.haveLocal)
     {
-      for (const std::pair<std::string, ISubscriptionHandler_M> &node :
+      for (const std::pair<const std::string, ISubscriptionHandler_M> &node :
            subscribers.localHandlers)
       {
-        for (const std::pair<std::string, ISubscriptionHandlerPtr> &handler :
+        for (const std::pair<const std::string, ISubscriptionHandlerPtr> &handler :
              node.second)
         {
           if (!handler.second)
